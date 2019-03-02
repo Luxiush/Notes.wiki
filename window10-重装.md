@@ -1,12 +1,11 @@
-### Windows 无法安装到这个磁盘。选中的磁盘具有MBR分区表。在 EFI 系统上，Windows 只能安装到 GPT 磁盘。
-#### 原因
-- u盘启动时默认使用efi引导启动，而不是常见的mbr。
-- 分区表不对，通常是之前的系统用的是MBR格式的分区，然后现在想把其中一个分区格式化掉重装系统，而U盘启动时用的是efi引导，。
+- windows 10重装的时候经常会碰到这么个问题, 于是百度了一下, 是因为分区表的格式不对导致. 磁盘现有的分区表是MBR格式, 而系统却只能装到GPT分区格式的磁盘.
 
-#### 解决方法
-1. 将整块硬盘的其他分区都删掉，然后重新分区即可
-2. https://wenku.baidu.com/view/6b6dfb5ef7ec4afe04a1dfb9.html
+### 解决方法如下：
+1. 改变U盘的引导启动方式: `在EFI系统上, Windows只能安装到GPT磁盘` 说明U盘默认使用EFI引导启动. 可以将U盘的`efi文件夹`和`bootmgr.efi文件`删掉, 让U盘默认用MBR启动. 
+2. 改变磁盘的分区格式: 用`diskgenius`来新建GPT分区, 或者用系统自带的分区工具将整块磁盘重新分区.
 
-#### [名词解释](https://blog.csdn.net/dawn_after_dark/article/details/73499609)
-- 
+- 总之Legacy启动模式对应MBR分区格式, UEFI启动模式对应GPT分区格式. UEFI取代Legacy, GPT取代MBR.
 
+### More
+- [UEFI与 Legacy BIOS两种启动模式详解]( https://www.cnblogs.com/sddai/p/7739567.html )
+- [UEFI和Legacy及UEFI+Legacy启动的区别]( http://www.cnblogs.com/net5x/p/6850801.html )
