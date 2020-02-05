@@ -12,7 +12,7 @@
 #### User ID 和 Group ID的映射
 `/proc/[pid]/uid_map`, `/proc/[pid]/gid_map`
 格式: `ID-inside-ns ID-outside-ns length`, 
-例: `0 1000 500` 表示父user namespace中1000~1500的userID(groupID)映射到子user namespace中0~500的userID(groupID).
+例: `0 1000 500` 表示父user namespace中`1000~1500`的userID(groupID)映射到子user namespace中`0~500`的userID(groupID).
 
 
 ---
