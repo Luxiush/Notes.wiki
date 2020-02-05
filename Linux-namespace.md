@@ -1,7 +1,22 @@
 ## [linux namespace]( http://man7.org/linux/man-pages/man7/namespaces.7.html )
-- namespace用于实现资源隔离
+- namespace, linux内核提供的一种资源隔离和虚拟化机制, 主要用于实现容器
 
-### 1. PID namespace 
+---
+### 1. User namespace
+- 用于隔离用户权限相关的资源, 例如 user IDs, group IDs, keys, capability.
+- User namespace可以嵌套, 除了系统默认的的user namespace外, 其他所有的user namespace都会有一个父user namespace, 每个user namespace都可以有多个子user namespace.
+- 当一个进程通过`unshare`或者`clone`创建新的user namespace时, 当前进程所属的user namespace为父, 新的user namespace为子.
+- 每个其他类型的namespace都会有一个user namespace与之关联, 所以对任何namespace的操作都会受到user namespace权限的控制.
+- 当一个用户创建新的user namespace时, 这个用户就是该user namespace的所有者(owner), 该用户拥有该user namespace及其子孙user namespace的的所有capability.
+
+#### User ID 和 Group ID的映射
+`/proc/[pid]/uid_map`, `/proc/[pid]/gid_map`
+格式: `ID-inside-ns ID-outside-ns length`, 
+例: `0 1000 500` 表示父user namespace中1000~1500的userID(groupID)映射到子user namespace中0~500的userID(groupID).
+
+
+---
+### 2. PID namespace 
 - 用于隔离进程, 对进程进行分组管理. 
 
 #### PID namespace的嵌套关系
